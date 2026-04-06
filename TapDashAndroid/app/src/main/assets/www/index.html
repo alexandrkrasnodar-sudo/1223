@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TapDash — 100 уровней</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="topbar">
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <div class="brandText">
+            <div class="title">TapDash</div>
+            <div class="subtitle">100 уровней • казуальная реакция</div>
+          </div>
+        </div>
+        <div class="topActions">
+          <button class="btn ghost" id="btnHow">Как играть</button>
+          <button class="btn ghost" id="btnSettings">Настройки</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="hud" aria-label="Панель статуса">
+          <div class="pill">
+            <div class="pillLabel">Уровень</div>
+            <div class="pillValue"><span id="hudLevel">1</span>/100</div>
+          </div>
+          <div class="pill">
+            <div class="pillLabel">Очки</div>
+            <div class="pillValue" id="hudScore">0</div>
+          </div>
+          <div class="pill">
+            <div class="pillLabel">Комбо</div>
+            <div class="pillValue"><span id="hudCombo">0</span>x</div>
+          </div>
+          <div class="pill">
+            <div class="pillLabel">Время</div>
+            <div class="pillValue"><span id="hudTime">0.0</span>s</div>
+          </div>
+          <div class="pill">
+            <div class="pillLabel">Цель</div>
+            <div class="pillValue"><span id="hudNeed">0</span> / <span id="hudHit">0</span></div>
+          </div>
+
+          <div class="hudRight">
+            <button class="btn" id="btnPlay">Играть</button>
+            <button class="btn ghost" id="btnPause" disabled>Пауза</button>
+            <button class="btn danger ghost" id="btnReset">Сброс прогресса</button>
+          </div>
+        </section>
+
+        <section class="stageWrap" aria-label="Поле игры">
+          <div class="stage" id="stage" role="application" aria-label="Игровое поле">
+            <div class="stageGrid" aria-hidden="true"></div>
+            <div class="toast" id="toast" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panelCol">
+            <div class="card">
+              <div class="cardTitle">Рекорды</div>
+              <div class="stats">
+                <div class="stat">
+                  <div class="statLabel">Лучший уровень</div>
+                  <div class="statValue" id="bestLevel">—</div>
+                </div>
+                <div class="stat">
+                  <div class="statLabel">Лучшие очки</div>
+                  <div class="statValue" id="bestScore">—</div>
+                </div>
+                <div class="stat">
+                  <div class="statLabel">Лучшее комбо</div>
+                  <div class="statValue" id="bestCombo">—</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="cardTitle">Выбор уровня</div>
+              <div class="levelRow">
+                <input
+                  id="levelPicker"
+                  class="range"
+                  type="range"
+                  min="1"
+                  max="100"
+                  step="1"
+                  value="1"
+                />
+                <div class="levelBadge"><span id="levelPickerValue">1</span></div>
+              </div>
+              <div class="cardHint">
+                Доступно: <span id="unlockedUntil">1</span>/100
+              </div>
+              <div class="row">
+                <button class="btn" id="btnStartAt">Старт с выбранного</button>
+                <button class="btn ghost" id="btnContinue">Продолжить</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panelCol">
+            <div class="card">
+              <div class="cardTitle">Суть</div>
+              <div class="cardText">
+                Лови <b>зелёные</b> цели. Избегай <b>красных</b> ловушек.
+                Иногда появятся <b>двойники</b> и <b>щит</b>.
+              </div>
+              <ul class="list">
+                <li><b>Зелёная цель</b>: +очки, +комбо</li>
+                <li><b>Красная ловушка</b>: штраф, сброс комбо</li>
+                <li><b>Щит</b>: один раз прощает ошибку</li>
+                <li><b>Двойник</b>: выглядит похоже, но это ловушка</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <div class="cardTitle">Подсказка уровня</div>
+              <div class="tip" id="levelTip">Нажми «Играть».</div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <div class="modalBackdrop" id="modalBackdrop" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+          <div class="modalHeader">
+            <div class="modalTitle" id="modalTitle">—</div>
+            <button class="iconBtn" id="modalClose" aria-label="Закрыть">
+              ✕
+            </button>
+          </div>
+          <div class="modalBody" id="modalBody"></div>
+          <div class="modalFooter">
+            <button class="btn" id="modalOk">Понятно</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
